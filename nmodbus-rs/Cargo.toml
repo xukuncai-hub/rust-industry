@@ -1,0 +1,21 @@
+[package]
+name = "nmodbus-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Rust rewrite of the NModbus API: Modbus TCP/RTU master and slave, synchronous, allocation-conscious"
+license = "MIT OR Apache-2.0"
+keywords = ["modbus", "plc", "rtu", "scada", "industrial"]
+categories = ["network-programming", "hardware-support", "api-bindings"]
+readme = "README.md"
+
+[features]
+default = ["serial"]
+serial = ["dep:serial2"]
+
+[dependencies]
+serial2 = { version = "0.2.39", optional = true }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

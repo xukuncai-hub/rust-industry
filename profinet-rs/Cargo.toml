@@ -1,0 +1,21 @@
+[package]
+name = "profinet-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "A focused Rust implementation of PROFINET: Ethernet framing, DCP discovery/configuration and RT Class 1 cyclic IO"
+license = "MIT OR Apache-2.0"
+keywords = ["profinet", "plc", "industrial", "ethernet", "fieldbus"]
+categories = ["network-programming", "hardware-support", "api-bindings"]
+readme = "README.md"
+
+[features]
+default = []
+raw = ["dep:libc"]
+
+[dependencies]
+libc = { version = "0.2", optional = true }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

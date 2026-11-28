@@ -1,0 +1,16 @@
+[package]
+name = "s7-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Rust rewrite of the S7.Net API: Siemens S7 PLC client over ISO-on-TCP (S7-300/400/1200/1500)"
+license = "MIT OR Apache-2.0"
+keywords = ["s7", "siemens", "plc", "iso-on-tcp", "industrial"]
+categories = ["network-programming", "hardware-support", "api-bindings"]
+readme = "README.md"
+
+[dependencies]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
