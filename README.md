@@ -1,14 +1,27 @@
 # rust-industry
 
-Rust 工业通信库合集。每个子目录是一个独立 crate，可单独使用。
+> **项目状态：WIP / 持续完善中，并非完成品。**
+> 接口、协议覆盖、测试和文档都会继续调整；请勿直接用于生产、安全联锁或未经评估的工业现场。EtherCAT 尚未开始。
 
-| 项目 | 说明 | 对标 |
-|---|---|---|
-| [nmodbus-rs](./nmodbus-rs) | Modbus TCP / RTU，主站 + 从站，完整功能码、诊断、设备识别 | NModbus（C#） |
-| [s7-rs](./s7-rs) | 西门子 S7 客户端：DB/输入/输出/标志区/定时器/计数器、多变量、ISO-on-TCP | S7.Net / s7netplus（C#） |
-| [profinet-rs](./profinet-rs) | PROFINET 核心子集：DCP 发现/设名/IP、RT Class 1 周期 IO、设备与模拟控制器 | Darra.Profinet.Slave（C#，分阶段对标） |
+Rust 工业通信库的实验性合集。每个子目录是一个独立 crate，可单独使用。
+
+| 项目 | 说明 | 状态 | 对标 |
+|---|---|---|---|
+| [nmodbus-rs](./nmodbus-rs) | Modbus TCP / RTU，主站 + 从站，完整功能码、诊断、设备识别 | 可用，持续完善 | NModbus（C#） |
+| [s7-rs](./s7-rs) | 西门子 S7 客户端：DB/输入/输出/标志区/定时器/计数器、多变量、ISO-on-TCP | 可用，持续完善 | S7.Net / s7netplus（C#） |
+| [profinet-rs](./profinet-rs) | PROFINET 核心子集：DCP 发现/设名/IP、RT Class 1 周期 IO、设备与模拟控制器 | 早期核心子集 | Darra.Profinet.Slave（C#，分阶段对标） |
 
 EtherCAT 主站计划后续加入。
+
+## 项目状态（WIP）
+
+这是个人学习与工程验证项目，**不是完成品，也没有工业认证**。当前真实状态：
+
+- `nmodbus-rs`：TCP/RTU 主站与从站核心已完成并通过模拟器及 Arduino Nano USB-TTL 台架测试（14 项功能、连续轮询 0 错误）；但尚无 Modbus ASCII / UDP / 异步，且未在真实 RS-485 多从站、隔离、EMC 环境下验证。
+- `s7-rs`：读写核心已通过内置模拟器与 Snap7 独立服务端验证；尚未在真实西门子 PLC 上做长时间联调，也未实现 `ReadClock/WriteClock/ReadStatus` 和反射式 `ReadStruct/ReadClass`。
+- `profinet-rs`：仅是可运行核心子集，RT 帧目前只与模拟控制器交换；RPC Connect、报警、LLDP、GSD、IRT 等均未实现，**不能直接接管真实 PLC 的周期 AR**。
+- `EtherCAT`：尚未开始。
+- README 中的性能数字都是实验室回环微基准，不代表工业现场吞吐、实时性或可靠性。
 
 ## 测试与示例
 
@@ -28,7 +41,7 @@ cd s7-rs && cargo run --example read_db -- 127.0.0.1 1102
 cd profinet-rs && cargo run --example in_memory
 ```
 
-## 实测性能
+## 实验性性能数据（非工业现场指标）
 
 同机回环、固定 CPU 核心、交替多轮取中位数：
 
